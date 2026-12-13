@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuangAI · Prototipe M1</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--color-ink:#172321;--color-muted:#626E6A;--color-paper:#F7F7F2;--color-surface:#FFF;--color-surface-tint:#EBF2EF;--color-line:#DCE2DC;--color-border-strong:#7B8783;--color-primary:#176B5B;--color-primary-hover:#105447;--color-accent:#9C4F0F;--color-accent-bg:#D98A45;--color-focus:#105447;--color-warning:#946018;--color-warning-bg:#FDF5E6;--font-display:"Source Serif 4","Literata",Georgia,serif;--font-ui:"Inter","Source Sans 3",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--text-hero:clamp(2.25rem,5vw,4.25rem);--text-h1:clamp(2rem,3.5vw,3rem);--text-h2:clamp(1.5rem,2.5vw,2rem);--text-body:1rem;--text-meta:.875rem;--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.5rem;--space-6:2rem;--space-7:3rem;--space-8:4rem;--content-reading:72ch;--content-wide:76rem;--page-gutter:clamp(1rem,3vw,2.5rem);--radius-small:.25rem;--radius-medium:.5rem}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:var(--text-body)/1.6 var(--font-ui);overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0 0 var(--space-4)}
+h1{font-size:var(--text-h1)}h2{font-size:var(--text-h2)}h3{font-size:1.25rem}
+p{margin:0 0 var(--space-4);max-width:var(--content-reading)}
+a{color:var(--color-primary)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.wrap{max-width:var(--content-wide);margin:0 auto;padding:0 var(--page-gutter)}
+.skip{position:absolute;left:var(--space-2);top:-4rem;background:var(--color-surface);padding:var(--space-3) var(--space-4);z-index:20}
+.skip:focus{top:var(--space-2)}
+header.top{position:sticky;top:0;z-index:10;background:var(--color-paper);border-bottom:1px solid var(--color-line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-5);min-height:4rem}
+.brand{font:700 1.375rem var(--font-display);color:var(--color-ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav ul{display:flex;gap:var(--space-2);list-style:none;margin:0;padding:0}
+nav a,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 var(--space-4);border-radius:var(--radius-small);font:600 var(--text-meta) var(--font-ui);text-decoration:none}
+nav a{color:var(--color-ink)}nav a[aria-current=page]{box-shadow:inset 0 -3px var(--color-accent)}
+.btn{background:var(--color-primary);color:#fff;border:0;cursor:pointer}
+.btn:hover{background:var(--color-primary-hover)}
+.btn.alt{background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-border-strong)}
+.btn.alt:hover{background:var(--color-surface-tint)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+form.s{margin-left:auto;display:flex;gap:var(--space-2)}
+input,select,textarea{min-height:44px;padding:0 var(--space-3);border:1px solid var(--color-border-strong);border-radius:var(--radius-small);background:var(--color-surface);font:inherit;color:inherit;max-width:100%}
+label{display:block;font-weight:600;font-size:var(--text-meta);margin-bottom:var(--space-1)}
+main{padding:var(--space-7) 0}
+main:focus{outline:none}
+.hero{display:grid;gap:var(--space-5);margin-bottom:var(--space-8)}
+.hero h1{font-size:var(--text-hero);max-width:18ch}
+.doors{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));margin-bottom:var(--space-8)}
+.door{display:block;padding:var(--space-5);background:var(--color-surface);border:1px solid var(--color-line);border-left:4px solid var(--color-primary);border-radius:var(--radius-small);color:inherit;text-decoration:none}
+.door:hover h2{text-decoration:underline}
+.door h2{margin-bottom:var(--space-2)}
+.eyebrow{font:600 var(--text-meta) var(--font-ui);color:var(--color-accent);text-transform:uppercase;letter-spacing:.06em}
+.list{list-style:none;padding:0;margin:0;max-width:var(--content-reading)}
+.list li{border-top:1px solid var(--color-line);padding:var(--space-4) 0}
+.list a{font:600 1.125rem var(--font-display)}
+.muted{color:var(--color-muted);font-size:var(--text-meta)}
+.split{display:grid;gap:var(--space-6)}
+@media(min-width:1024px){.split{grid-template-columns:16rem 1fr}}
+.filters{border:1px solid var(--color-border-strong);border-radius:var(--radius-medium);background:var(--color-surface);padding:var(--space-3) var(--space-4);align-self:start}
+.filters summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.filters fieldset{border:0;padding:0;margin:0 0 var(--space-4)}
+.filters label{display:flex;align-items:center;gap:var(--space-3);min-height:44px;font-weight:400;margin:0}
+.filters input{min-height:0;width:1.5rem;height:1.5rem;accent-color:var(--color-primary)}
+.promptbox{font-family:var(--font-mono);font-size:.9375rem;white-space:pre-wrap;background:var(--color-surface-tint);border-radius:var(--radius-medium);padding:var(--space-4);max-width:var(--content-reading);margin:0 0 var(--space-4)}
+.fields{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-bottom:var(--space-5)}
+.fields input,.fields select{width:100%}
+.warn{background:var(--color-warning-bg);color:var(--color-warning);border:1px solid var(--color-warning);border-radius:var(--radius-small);padding:var(--space-3) var(--space-4);max-width:var(--content-reading);margin-bottom:var(--space-4);font-weight:600}
+.badge{display:inline-block;background:var(--color-accent-bg);color:var(--color-ink);font:600 .8125rem var(--font-ui);padding:2px var(--space-2);border-radius:var(--radius-small)}
+.crumb{font-size:var(--text-meta);margin-bottom:var(--space-4)}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--color-surface);border-top:2px solid var(--color-border-strong);padding:var(--space-4) 0}
+.consent[hidden]{display:none}
+.consent .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.consent p{margin:0;flex:1 1 22rem}
+dialog{max-width:min(32rem,calc(100% - 2rem));border:1px solid var(--color-border-strong);border-radius:var(--radius-medium);padding:var(--space-5);color:var(--color-ink)}
+dialog::backdrop{background:rgb(23 35 33/.6)}
+footer{border-top:1px solid var(--color-line);padding:var(--space-5) 0 6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:767px){.bar{padding:var(--space-2) 0}form.s{flex:1 1 100%;margin:0}form.s input{flex:1;min-width:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#/">RuangAI</a>
+<nav aria-label="Utama"><ul><li><a href="#/prompt">Prompt Library</a></li><li><a href="#/alat">AI Directory</a></li></ul></nav>
+<form class="s" role="search" id="sf"><label class="sr" for="q">Cari</label><input id="q" type="search" placeholder="Cari prompt atau alat" autocomplete="off"><button class="btn">Cari</button></form>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+<footer><div class="wrap"><nav aria-label="Informasi"><a href="#/legal">Kebijakan Privasi</a> · <a href="#/x">Halaman tidak ada (uji 404)</a></nav><p class="muted">Prototipe M1 (noindex). Konten contoh, bukan entri terverifikasi.</p></div></footer>
+<div class="consent" id="consent" role="region" aria-label="Pengaturan cookie"><div class="wrap row"><p>RuangAI memakai cookie esensial. Iklan dan analitik tambahan hanya dimuat setelah Anda mengizinkan.</p><button class="btn" data-c="ok">Terima</button><button class="btn" data-c="no">Tolak non-esensial</button><button class="btn alt" data-c="set">Atur</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Atur cookie</h2><label><input type="checkbox" checked disabled> Esensial (selalu aktif)</label><label><input type="checkbox" id="ck"> Iklan dan analitik tambahan</label><p></p><button class="btn" id="save">Simpan pilihan</button> <button class="btn alt" id="close">Tutup</button></dialog>
+<script>
+const $=s=>document.querySelector(s),view=$('#view');
+const P=[{id:'ringkasan',t:'Ringkas bacaan menjadi poin utama',c:'Pendidikan tinggi',tpl:'Ringkas teks berikut untuk mahasiswa {tingkat} dalam {jumlah} poin. Topik: {topik}. Tandai bagian yang perlu saya periksa ulang di sumber aslinya.',v:[['topik','Topik','text'],['tingkat','Tingkat','select',['S1','SMA','Umum']],['jumlah','Jumlah poin','number']]},{id:'kuis',t:'Susun soal latihan dari catatan',c:'Pendidikan sekolah',tpl:'Buat {jumlah} soal latihan tentang {topik} untuk siswa {tingkat}. Sertakan kunci jawaban dan penjelasan singkat.',v:[['topik','Topik','text'],['tingkat','Tingkat','select',['SMP','SMA','Umum']],['jumlah','Jumlah soal','number']]}];
+const A=[{id:'contoh',t:'Contoh Alat AI (data uji tampilan)',c:'Chatbot'}];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const crumb=(...a)=>`<nav class="crumb" aria-label="Breadcrumb">${a.join(' / ')}</nav>`;
+const R={
+'':()=>['Beranda',`<section class="hero"><h1>Belajar lebih cerdas, berkarya lebih luas.</h1><p>Prompt siap ubah dan direktori alat AI dengan batasan paket gratis yang ditulis jelas.</p></section><div class="doors"><a class="door" href="#/prompt"><span class="eyebrow">Prompt Library</span><h2>Prompt yang bisa Anda ubah sendiri</h2><p>Isi variabel, lihat hasilnya, salin.</p></a><a class="door" href="#/alat"><span class="eyebrow">AI Directory</span><h2>Alat AI dan batasannya</h2><p>Harga, paket gratis, tanggal verifikasi.</p></a></div><h2>Prompt pilihan</h2><ul class="list">${P.map(p=>`<li><a href="#/prompt/${p.id}">${p.t}</a><div class="muted">${p.c}</div></li>`).join('')}</ul>`],
+'prompt':()=>['Prompt Library',`${crumb('<a href="#/">Beranda</a>','Prompt Library')}<h1>Prompt Library</h1><div class="split"><!-- shortcut: filter pakai details, bukan dialog; ganti ke dialog bila uji M4 menunjukkan ruang layar mobile terlalu sempit -->
+<details class="filters" id="fl"><summary>Filter</summary><form><fieldset><legend>Kategori</legend>${['Pendidikan sekolah','Pendidikan tinggi'].map(c=>`<label><input type="checkbox" name="c" value="${c}"> ${c}</label>`).join('')}</fieldset><button type="reset" class="btn alt">Reset filter</button></form></details><div><p class="muted" id="cnt" role="status"></p><ul class="list" id="pl"></ul></div></div>`,()=>{const f=$('#fl');f.open=matchMedia('(min-width:1024px)').matches;const u=()=>{const on=[...document.querySelectorAll('[name=c]:checked')].map(x=>x.value),r=P.filter(p=>!on.length||on.includes(p.c));$('#pl').innerHTML=r.map(p=>`<li><a href="#/prompt/${p.id}">${p.t}</a><div class="muted">${p.c}</div></li>`).join('');$('#cnt').textContent=r.length+' prompt'};f.addEventListener('change',u);f.addEventListener('reset',()=>setTimeout(u));u()}],
+'alat':()=>['AI Directory',`${crumb('<a href="#/">Beranda</a>','AI Directory')}<h1>AI Directory</h1><ul class="list">${A.map(a=>`<li><a href="#/alat/${a.id}">${a.t}</a><div class="muted">${a.c} · <span class="badge">Belum diverifikasi</span></div></li>`).join('')}</ul>`],
+'cari':q=>{const k=q.toLowerCase(),rp=P.filter(p=>(p.t+p.c).toLowerCase().includes(k)),ra=A.filter(a=>(a.t+a.c).toLowerCase().includes(k)),g=(n,l,h)=>l.length?`<h2>${n} (${l.length})</h2><ul class="list">${l.map(x=>`<li><a href="#/${h}/${x.id}">${x.t}</a></li>`).join('')}</ul>`:'';return['Pencarian',`<h1>Hasil untuk “${esc(q)}”</h1>${g('Prompt Library',rp,'prompt')+g('AI Directory',ra,'alat')||'<p>Tidak ada hasil. Coba kata yang lebih umum, atau jelajahi <a href="#/prompt">Prompt Library</a> dan <a href="#/alat">AI Directory</a>.</p>'}`]},
+'legal':()=>['Kebijakan Privasi',`<h1>Kebijakan Privasi</h1><p>Contoh tata letak baca 72ch. Teks hukum final disusun di M3 dan ditinjau ahli.</p><p>Halaman ini bebas iklan.</p>`],
+};
+function detailPrompt(id){const p=P.find(x=>x.id===id);if(!p)return null;return[p.t,`${crumb('<a href="#/">Beranda</a>','<a href="#/prompt">Prompt Library</a>',esc(p.t))}<h1>${p.t}</h1><p class="muted">${p.c}</p><form id="pb" class="fields">${p.v.map(([n,l,t,o])=>`<div><label for="f-${n}">${l}</label>${t==='select'?`<select id="f-${n}" name="${n}">${o.map(x=>`<option>${x}</option>`).join('')}</select>`:`<input id="f-${n}" name="${n}" type="${t}" ${t==='number'?'min="1" value="5"':''}>`}</div>`).join('')}</form><h2>Pratinjau prompt</h2><pre class="promptbox" id="out" tabindex="0"></pre><button class="btn" id="cp">Salin prompt</button><p class="sr" id="live" role="status" aria-live="polite"></p><p class="muted" id="fb"></p>`,()=>{const f=$('#pb'),o=$('#out');const u=()=>{o.textContent=p.tpl.replace(/\{(\w+)\}/g,(m,k)=>f.elements[k].value||m)};f.addEventListener('input',u);u();$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(o.textContent);$('#live').textContent='Prompt disalin.'}catch{const r=document.createRange();r.selectNodeContents(o);getSelection().removeAllRanges();getSelection().addRange(r);o.focus();$('#fb').textContent='Penyalinan otomatis tidak tersedia. Teks sudah dipilih, tekan Ctrl+C.';$('#live').textContent='Penyalinan otomatis gagal. Teks dipilih untuk disalin manual.'}}}]}
+function detailAlat(id){const a=A.find(x=>x.id===id);if(!a)return null;return[a.t,`${crumb('<a href="#/">Beranda</a>','<a href="#/alat">AI Directory</a>',esc(a.t))}<h1>${a.t}</h1><p class="warn">Belum diverifikasi: harga dan batasan di bawah belum dicek terhadap sumber resmi.</p><h2>Harga dan paket gratis</h2><p>belum tersedia</p><h2>Tautan resmi</h2><p class="muted">Sebelum membuka layanan eksternal, jangan unggah data pribadi, data siswa, atau dokumen rahasia.</p><a class="btn alt" href="#/alat" rel="noopener">Buka situs resmi (tautan eksternal)</a>`]}
+function nf(){return['Tidak ditemukan',`<h1>Halaman tidak ditemukan</h1><p>Alamat ini tidak ada atau sudah dipindahkan.</p><p><a href="#/">Kembali ke beranda</a> atau <a href="#/prompt">buka Prompt Library</a>.</p>`]}
+function route(){const h=decodeURIComponent(location.hash.slice(2)),[a,b]=h.split('/');let r;if(a==='cari')r=R.cari(new URLSearchParams(location.search).get('q')||b||'');else if(b)r=a==='prompt'?detailPrompt(b):a==='alat'?detailAlat(b):null;else r=R[a]?R[a]():null;r=r||nf();document.title=r[0]+' · RuangAI';view.innerHTML=r[1];r[2]&&r[2]();document.querySelectorAll('nav[aria-label=Utama] a').forEach(l=>l.removeAttribute('aria-current'));const m=document.querySelector(`nav[aria-label=Utama] a[href="#/${a}"]`);m&&m.setAttribute('aria-current','page');if(route.n++){$('#main').focus();scrollTo(0,0)}}
+route.n=0;addEventListener('hashchange',route);route();
+$('#sf').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/cari/'+encodeURIComponent(q)};
+const cs=$('#consent'),dl=$('#dlg');try{if(localStorage.getItem('c'))cs.hidden=true}catch{}
+const set=v=>{try{localStorage.setItem('c',v)}catch{}cs.hidden=true};
+cs.onclick=e=>{const c=e.target.dataset.c;if(c==='ok')set('1');if(c==='no')set('0');if(c==='set')dl.showModal()};
+$('#save').onclick=()=>{set($('#ck').checked?'1':'0');dl.close()};$('#close').onclick=()=>dl.close();
+</script>
+</body></html>
