@@ -1,0 +1,8 @@
+[Unit]
+Description=Cadangan database RuangAI
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/ruangai/backup.env
+WorkingDirectory=/opt/ruangai
+ExecStart=/opt/ruangai/scripts/backup.sh /var/backups/ruangai
